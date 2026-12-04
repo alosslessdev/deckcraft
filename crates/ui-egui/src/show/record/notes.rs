@@ -70,4 +70,3 @@ fn view(ui: &mut Ui, notes: &deckcraft_model::text::TextBody, size: f32) {
     }
     ui.label(RichText::new(text).size(size).color(Color32::from_gray(224)));
 }
-

@@ -246,12 +246,7 @@ fn harness_with_session(session: deckcraft_engine::Session) -> Harness<'static, 
 
 /// The same window at a given size.
 fn harness_with_session_sized(session: deckcraft_engine::Session, size: egui::Vec2) -> Harness<'static, SlideApp> {
-    crate::test_harness::harness_with(
-        session,
-        crate::Services::default(),
-        Harness::builder().with_size(size).with_step_dt(0.05),
-        |_| {},
-    )
+    crate::test_harness::harness_with(session, crate::Services::default(), Harness::builder().with_size(size).with_step_dt(0.05), |_| {})
 }
 
 /// The window over a session with `slides` slides.

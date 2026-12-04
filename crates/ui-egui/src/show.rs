@@ -299,7 +299,6 @@ impl Show {
         }
     }
 
-
     /// The red Record button starts capture: restart the slide clocks so the recorded timing
     /// begins at this frame, and let the microphone start for this take.
     pub(crate) fn begin_recording(&mut self, now: f64) {
@@ -538,7 +537,6 @@ impl Show {
     pub(crate) fn capturing(&self) -> bool {
         self.record && self.record_view.status == record::RecordStatus::Recording
     }
-
 
     /// Play this slide's transition from the previous slide (or black for slide 0) as a preview (#1654).
     pub fn start_transition_preview(&mut self, doc: &Presentation, now: f64) {

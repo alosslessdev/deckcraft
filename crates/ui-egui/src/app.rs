@@ -2,7 +2,6 @@ pub(crate) mod catalog;
 pub(crate) mod scheme;
 
 use super::services::Services;
-use crate::screen;
 use super::state::{FilePlace, FilePurpose, LocatedPlace, RECENT_MAX, ViewMode};
 #[cfg(not(target_arch = "wasm32"))]
 use super::updates_ui;
@@ -10,6 +9,7 @@ use super::{
     AnimPreview, FileTarget, HashMap, InputTarget, Perf, Platform, Session, SlideApp, Target, UiRequest, Value, backstage, dialogs, doc_window, json,
     media, menus, preview, qat, ribbon, show, sorter, status, toast,
 };
+use crate::screen;
 use craft::ui::contract::{Bind, CommandSet as _, Tracked};
 use craft::ui::runtime::commands::{CommandGate, CommandInput};
 use craft::ui::runtime::env::{Scale, WindowKey};

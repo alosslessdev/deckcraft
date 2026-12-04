@@ -239,7 +239,6 @@ impl RecordView {
     pub(super) fn set_notes_size(&mut self, delta: f32) {
         self.notes_px = notes::clamp_size(self.notes_px + delta);
     }
-
 }
 
 /// Run a Record-view command on the shell's state: `record.start`, `record.toggle`, `record.pause`,

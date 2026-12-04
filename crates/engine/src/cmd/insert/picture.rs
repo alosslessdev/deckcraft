@@ -294,8 +294,8 @@ pub(super) fn video(s: &mut Session, p: &Value) -> Result<Value> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::audio_content_type;
+    use super::*;
 
     /// A picture opened from a path takes its type from the file name: the display name need not
     /// carry the extension, and the sniffer cannot see an `<svg` tag past its first bytes.

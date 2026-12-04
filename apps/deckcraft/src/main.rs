@@ -418,7 +418,8 @@ fn main() -> eframe::Result {
             platform.audio_out =
                 std::env::var_os("DECKCRAFT_NO_AUDIO").is_none().then(|| Box::new(audio::CpalOut::default()) as Box<dyn deckcraft_media::AudioOut>);
             // The microphone records Record Slide Show's narration.
-            platform.mic = std::env::var_os("DECKCRAFT_NO_AUDIO").is_none().then(|| Box::new(audio::CpalIn::default()) as Box<dyn deckcraft_media::MicIn>);
+            platform.mic =
+                std::env::var_os("DECKCRAFT_NO_AUDIO").is_none().then(|| Box::new(audio::CpalIn::default()) as Box<dyn deckcraft_media::MicIn>);
             // Screen capture (`DECKCRAFT_NO_SCREEN` disables it): scap on desktop, a stub elsewhere.
             platform.screen_in = screen::host(wake.clone());
             let mut listening = None;
