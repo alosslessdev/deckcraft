@@ -37,6 +37,8 @@ fn window(cc: &mut eframe::CreationContext<'_>, session: Session) -> Window {
         settings: craft::settings::Location::Memory,
         intake: None,
         audio_out: None,
+        mic: None,
+        screen_in: None,
         control: None,
         frame: craft::window::policy::Frame::Native,
         at_exit: None,

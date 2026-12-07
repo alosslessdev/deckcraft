@@ -217,7 +217,7 @@ fn bgra(image: &craft::platform::screen::ScreenImage, region: Option<deckcraft_s
     let mut data = Vec::with_capacity(w * h * 4);
     for row in 0..h {
         let start = (y + row) * stride + x * 4;
-        for px in rgba[start..start + w * 4].chunks_exact(4) {
+        for px in rgba[start..start + w * 4].as_chunks::<4>().0 {
             // craft-platform hands over straight RGBA; the recorder wants BGRA.
             data.extend_from_slice(&[px[2], px[1], px[0], px[3]]);
         }

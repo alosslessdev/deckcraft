@@ -446,6 +446,8 @@ fn wav_mono_round_trips_through_decode() {
     assert!(pcm.frames() > 3000, "{}", pcm.frames());
     assert!(pcm.rms() > 0.05, "{}", pcm.rms());
     assert!(deckcraft_media::wav_mono(1000, &samples).is_err());
+}
+
 /// `stsz-size.m4a` with its mvhd, tkhd and mdhd durations zeroed: `probe_headers` describes the
 /// AAC track but finds no length, so `probe` demuxes it. The 4 GB sample must not reach symphonia.
 #[test]
