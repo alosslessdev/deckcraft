@@ -438,7 +438,7 @@ impl SlideApp {
         // finishes, so a stopped take is collected and inserted instead of being left behind in
         // the worker. The repaint keeps the UI live while the worker writes the file.
         if self.screen_take_busy() {
-            self.session.screen_tick(monotonic_secs());
+            self.session.screen_tick(Self::monotonic_secs());
             // While a take captures, wake at its own interval instead of a fixed 60 fps: the
             // encoder has nothing new to give faster than that. Finishing is a short wait for the
             // worker's file, so it keeps the quick repaint.
@@ -455,9 +455,9 @@ impl SlideApp {
                 self.set_pending_close(ctx, true);
             }
             if self.session.screen.is_recording() {
-                let _ = self.session.execute("show.screenRecord", serde_json::json!({"action": "stop"}));
+                let _ = self.session.execute("show.screenRecord", &serde_json::json!({"action": "stop"}));
             }
-            self.session.screen_tick(monotonic_secs());
+            self.session.screen_tick(Self::monotonic_secs());
             if self.session.screen.is_recording() || self.session.screen.is_finishing() {
                 // The take has not landed yet: keep the window and wait for the next pass.
                 ctx.request_repaint_after(std::time::Duration::from_millis(16));
