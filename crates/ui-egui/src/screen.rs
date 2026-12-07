@@ -454,18 +454,17 @@ mod tests {
         let mut session = deckcraft_engine::Session::with_new();
         session.execute("slide.new", &serde_json::json!({})).expect("slide");
         let mut h = crate::test_harness::harness(session, crate::Services::default());
-        let mut app = h.state_mut();
         // What `SlideApp::ui` sets while the control channel's synthetic batch is the live input.
-        app.session.set_ui_caller(false);
-        super::start(&mut app);
-        let why = app.screen.error.clone().unwrap_or_default();
+        h.state_mut().session.set_ui_caller(false);
+        super::start(h.state_mut());
+        let why = h.state().screen.error.clone().unwrap_or_default();
         assert!(why.contains("only available from the DeckCraft window"), "the control click is refused as automation: {why:?}");
-        assert!(!app.session.screen.is_recording(), "a control click does not record the screen");
+        assert!(!h.state().session.screen.is_recording(), "a control click does not record the screen");
         // The window's own click is the window: the gate is not the capture path's only answer.
-        app.screen.error = None;
-        app.session.set_ui_caller(true);
-        super::start(&mut app);
-        let mine = app.screen.error.clone().unwrap_or_default();
+        h.state_mut().screen.error = None;
+        h.state_mut().session.set_ui_caller(true);
+        super::start(h.state_mut());
+        let mine = h.state().screen.error.clone().unwrap_or_default();
         assert!(!mine.contains("only available from the DeckCraft window"), "the window's own click passes the gate: {mine:?}");
     }
 

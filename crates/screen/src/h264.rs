@@ -5,6 +5,9 @@
 //! Written from ITU-T Rec. H.264 (clauses 7.3, 8.3.3, 8.3.4, 8.5, 9.2) as the inverse of
 //! the craft-video H.264 decoder, which the tests decode it with.
 
+// Index loops over fixed-size blocks read more clearly than iterator chains in codec code.
+#![allow(clippy::needless_range_loop, clippy::too_many_arguments)]
+
 use crate::h264_tables::{COEFF_TOKEN, RUN_BEFORE, TOTAL_ZEROS_2X2, TOTAL_ZEROS_4X4};
 
 /// Encoder settings.
