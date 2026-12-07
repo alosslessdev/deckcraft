@@ -503,3 +503,46 @@ fn a_shell_snapshot() {
     let img = h.render().unwrap();
     img.save(std::env::temp_dir().join("record_window_shell.png")).unwrap();
 }
+
+/// The Record view owns the clock: a slide's recorded advance must not be scheduled there, or the
+/// show would turn the page on its own while the take is being recorded.
+#[test]
+fn the_record_view_never_schedules_a_timed_advance() {
+    let mut session = deckcraft_engine::Session::with_new();
+    session.execute("slide.new", &json!({})).unwrap();
+    // Slide 1 advances by itself after two seconds.
+    session.execute("transition.timing", &json!({"index": 1, "after": 2000})).unwrap();
+    let doc = session.active().unwrap().doc.clone();
+
+    let mut show = Show::new(&doc, 1, false, false);
+    let ordinary = show.next_wake(&doc, 0.0);
+    assert!(ordinary.is_some_and(|wake| (wake - 2.0).abs() < 1e-6), "an ordinary show wakes at the timed advance: {ordinary:?}");
+
+    show.record = true;
+    assert_eq!(show.next_wake(&doc, 0.0), None, "the Record view schedules no timed advance");
+}
+
+/// A show that is replaced saves the take it captured and releases the microphone: the new
+/// instance knows nothing about that stream, so its samples would otherwise land on the next
+/// show's first slide.
+#[test]
+fn replacing_a_show_saves_the_take_and_stops_the_microphone() {
+    let mut h = harness_with_slides(1);
+    {
+        let app = h.state_mut();
+        app.run("show.record", json!({"from": 0})).expect("the Record view starts");
+        let show = app.show.as_mut().expect("a show");
+        show.record = true;
+        show.record_view.captured = true;
+        show.set_mic_state(true, true);
+    }
+    // Replacing the show files the take under the slide it was recorded on.
+    h.state_mut().start_show(0, false);
+    let slide = h.state().session.active().expect("the document").doc.slides[0].clone();
+    let timed = slide.transition.as_ref().and_then(|t| t.advance_after_ms);
+    assert!(timed.is_some(), "the take's timing is written to the slide: {timed:?}");
+    // The new show starts clean: no take, no microphone.
+    let show = h.state().show.as_ref().expect("the new show");
+    assert!(!show.take_captured(), "the new show has no take");
+    assert!(!show.mic_started(), "the new show did not start the microphone");
+}

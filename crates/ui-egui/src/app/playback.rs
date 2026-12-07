@@ -228,6 +228,23 @@ impl crate::SlideApp {
     pub(crate) fn start_show_with(&mut self, from: usize, reading: bool, presenter: crate::show::PresenterStart) {
         self.anim_preview = None;
         self.media.stop_owned(media::Owner::Editor);
+        // A show being replaced loses its take: save it if it captured one, then stop the
+        // microphone it started — the new instance knows nothing about that stream, so its
+        // samples would otherwise land on the next show's first slide.
+        if let Some(mut show) = self.show.take() {
+            let started = show.mic_started();
+            if show.take_captured() {
+                let now = show.command_now();
+                match self.session.active().map(|d| d.doc.clone()) {
+                    Some(doc) => show.save_take(self, &doc, now),
+                    // No document to insert into: say the take went.
+                    None => self.set_status("The recording was not saved: the presentation it was made for is gone"),
+                }
+            }
+            if started {
+                self.stop_mic();
+            }
+        }
         if let Some(d) = self.session.active() {
             self.show_instance = self.show_instance.wrapping_add(1).max(1);
             let mut show = show::Show::new(&d.doc, from, reading, false);

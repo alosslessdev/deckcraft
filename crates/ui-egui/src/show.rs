@@ -977,6 +977,7 @@ impl Show {
                     consider(idle_from + AUTOPLAY_DELAY);
                 }
                 if !self.rehearse
+                    && !self.record
                     && !self.ended
                     && let Some(after) = self.state.advance_after(doc)
                 {
